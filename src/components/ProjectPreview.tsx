@@ -194,7 +194,6 @@ export function ProjectPreview({ project }: { project: Project }) {
       <button
         className="project-preview-toggle"
         type="button"
-        aria-label={`${playing ? "Pause" : "Play"} ${project.name} preview`}
         disabled={failed || motionPaused}
         onClick={() => {
           if (requested.current) pause();
@@ -212,6 +211,8 @@ export function ProjectPreview({ project }: { project: Project }) {
             : playing
               ? "Pause preview"
               : "Play preview"}
+        {/* Names the project while keeping the visible words first. */}
+        <span className="sr-only">: {project.name}</span>
       </button>
     </div>
   );

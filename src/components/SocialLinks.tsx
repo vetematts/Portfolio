@@ -1,4 +1,4 @@
-const profiles = [
+export const profiles = [
   {
     name: "GitHub",
     url: "https://github.matteoc.dev",

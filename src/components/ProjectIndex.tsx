@@ -107,8 +107,11 @@ function TerminalPreview({
           <span aria-hidden="true">▤</span>
           <div>
             <strong>Alien Collection</strong>
-            <p>
-              {step >= 4 ? "Alien (1979) · Aliens (1986)" : "Ready to run."}
+            {/* Both lines share one cell, so the box doesn't grow when the
+                longer result appears and push the page. */}
+            <p className="terminal-result-text" data-done={step >= 4}>
+              <span>Ready to run.</span>
+              <span>Alien (1979) · Aliens (1986)</span>
             </p>
           </div>
         </div>
@@ -350,10 +353,14 @@ export function ProjectIndex() {
       window.matchMedia("(max-width: 820px)").matches &&
       preview.getBoundingClientRect().top < 0
     )
-      preview.scrollIntoView({
-        block: "start",
-        behavior: motionIsStill() ? "instant" : "smooth",
-      });
+      // Wait a frame for the new selection to render: Safari stops a smooth
+      // scroll that starts before the slide heights change.
+      requestAnimationFrame(() =>
+        preview.scrollIntoView({
+          block: "start",
+          behavior: motionIsStill() ? "instant" : "smooth",
+        }),
+      );
   };
 
   const rowKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {

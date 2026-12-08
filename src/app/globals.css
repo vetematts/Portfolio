@@ -455,9 +455,19 @@ p {
 
 /* Plex Toolkit: illustrative terminal with sample data. It keeps the
    16:9 frame where it fits and grows taller where it does not. */
-.project-media:has(.terminal) {
+/* The terminal box is at least 16:9 and grows to fit its contents. A spacer
+   holds the ratio, because Safari won't let aspect-ratio grow with content. */
+.project-media:has(> .terminal) {
   display: grid;
-  overflow: clip;
+  aspect-ratio: auto;
+}
+.project-media:has(> .terminal)::before {
+  content: "";
+  grid-area: 1 / 1;
+  padding-bottom: 56.25%;
+}
+.project-media > .terminal {
+  grid-area: 1 / 1;
 }
 .terminal {
   display: flex;
@@ -542,6 +552,16 @@ p {
 .terminal-result p {
   font-size: 0.85em;
 }
+.terminal-result-text {
+  display: grid;
+}
+.terminal-result-text > span {
+  grid-area: 1 / 1;
+}
+.terminal-result-text[data-done="true"] > span:first-child,
+.terminal-result-text[data-done="false"] > span:last-child {
+  visibility: hidden;
+}
 .terminal-result.is-done {
   border-color: rgba(159, 179, 236, 0.4);
   color: var(--muted);
@@ -559,6 +579,8 @@ p {
   padding-top: 1.1em;
 }
 .terminal-actions button {
+  /* Fits the longest label, so switching labels never rewraps the row. */
+  min-width: calc(10ch + 30px);
   min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--line);

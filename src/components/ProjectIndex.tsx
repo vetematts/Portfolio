@@ -170,8 +170,6 @@ export function ProjectIndex() {
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const rows = useRef<(HTMLButtonElement | null)[]>([]);
-  const target = useRef<number | null>(null);
-  const targetTimer = useRef(0);
   const dragged = useRef(false);
 
   const select = useCallback((index: number, spoken = true) => {
@@ -210,12 +208,6 @@ export function ProjectIndex() {
       const element = track.current;
       if (!element) return;
       const index = (to + projects.length) % projects.length;
-      // Hold the selection on the target while a smooth scroll passes others.
-      target.current = index;
-      window.clearTimeout(targetTimer.current);
-      targetTimer.current = window.setTimeout(() => {
-        target.current = null;
-      }, 1000);
       element.scrollTo({
         left: slideLeft(index),
         behavior: instant || motionIsStill() ? "instant" : "smooth",
@@ -225,27 +217,48 @@ export function ProjectIndex() {
     [select],
   );
 
-  // Native scrolling (swipes, trackpads) picks the nearest project.
+  // Native scrolling (swipes, trackpads) selects the project it comes to rest
+  // on. Nothing changes mid-swipe: on iPhones, changing the slides while they
+  // move makes Safari lose its snap point and stop short or jump.
   useEffect(() => {
     const element = track.current;
     if (!element) return;
-    let frame = 0;
-    const scrolled = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const index = nearest();
-        if (target.current !== null) {
-          if (index !== target.current) return;
-          target.current = null;
-        }
-        if (index !== current.current) select(index);
-      });
+    let timer = 0;
+    let touching = false;
+    const settle = () => {
+      if (touching || element.dataset.dragging) return;
+      const index = nearest();
+      if (index !== current.current) select(index);
+      // If the snap stopped short, finish it.
+      const left = slideLeft(index);
+      if (Math.abs(element.scrollLeft - left) > 1)
+        element.scrollTo({
+          left,
+          behavior: motionIsStill() ? "instant" : "smooth",
+        });
     };
-    element.addEventListener("scroll", scrolled, { passive: true });
+    const wait = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(settle, 120);
+    };
+    const touchStart = () => {
+      touching = true;
+      window.clearTimeout(timer);
+    };
+    const touchEnd = () => {
+      touching = false;
+      wait();
+    };
+    element.addEventListener("scroll", wait, { passive: true });
+    element.addEventListener("touchstart", touchStart, { passive: true });
+    element.addEventListener("touchend", touchEnd, { passive: true });
+    element.addEventListener("touchcancel", touchEnd, { passive: true });
     return () => {
-      element.removeEventListener("scroll", scrolled);
-      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      element.removeEventListener("scroll", wait);
+      element.removeEventListener("touchstart", touchStart);
+      element.removeEventListener("touchend", touchEnd);
+      element.removeEventListener("touchcancel", touchEnd);
     };
   }, [select]);
 

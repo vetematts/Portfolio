@@ -18,8 +18,27 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "cinecritic",
+    id: "matte-web",
     number: "01",
+    name: "Matte Web",
+    category: "Studio website",
+    image: "/projects/matte-web.jpg",
+    imageAlt:
+      "Matte Web homepage with the headline “Websites, designed with care.” on charcoal",
+    previewVideo: "/projects/matte-web.mp4",
+    shareImage: "/projects/matte-web-share.png",
+    shareImageAlt:
+      "Matte Web’s blue MW monogram and wordmark on charcoal, with Web design & development",
+    url: "https://matteweb.com",
+    description:
+      "The website for Matte Web, my web design and development studio for small businesses and community organisations.",
+    contribution:
+      "I designed and built it as a static site, with recorded project tours, self-hosted type and scroll-led motion that respects reduced-motion settings.",
+    technologies: ["HTML", "CSS", "JavaScript"],
+  },
+  {
+    id: "cinecritic",
+    number: "02",
     name: "CineCritic",
     category: "Film discovery",
     image: "/projects/cinecritic.jpg",
@@ -38,7 +57,7 @@ export const projects: Project[] = [
   },
   {
     id: "redlands-bonsai",
-    number: "02",
+    number: "03",
     name: "Redlands Bonsai",
     category: "Club website",
     image: "/projects/bonsai.jpg",
@@ -57,7 +76,7 @@ export const projects: Project[] = [
   },
   {
     id: "juicy-golden",
-    number: "03",
+    number: "04",
     name: "Juicy Golden",
     category: "Salon redesign",
     image: "/projects/juicy-golden.jpg",
@@ -77,7 +96,7 @@ export const projects: Project[] = [
   },
   {
     id: "plex-toolkit",
-    number: "04",
+    number: "05",
     name: "Plex Toolkit",
     category: "Library tools",
     source: "https://github.com/vetematts/PlexToolkit",
@@ -88,7 +107,7 @@ export const projects: Project[] = [
   },
   {
     id: "earlier-portfolio",
-    number: "05",
+    number: "06",
     name: "First portfolio",
     category: "Earlier work",
     image: "/projects/earlier-portfolio.jpg",

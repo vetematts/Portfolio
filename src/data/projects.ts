@@ -45,7 +45,7 @@ export const projects: Project[] = [
     imageAlt:
       "CineCritic homepage with a dark interface and rows of movie posters",
     previewVideo: "/projects/cinecritic.mp4",
-    shareImage: "https://cinecritic-fawn.vercel.app/CineCritic.JPG",
+    shareImage: "/projects/cinecritic-share.jpg",
     shareImageAlt: "CineCritic link preview",
     url: "https://cinecritic.matteoc.dev",
     source: "https://github.com/vetematts/CineCritic",
@@ -64,8 +64,7 @@ export const projects: Project[] = [
     imageAlt:
       "Redlands Bonsai Society website with a warm cream layout, bonsai photography and event information",
     previewVideo: "/projects/bonsai.mp4",
-    shareImage:
-      "https://redlands-bonsai-society.vercel.app/opengraph-image.png",
+    shareImage: "/projects/redlands-bonsai-share.png",
     shareImageAlt: "Redlands Bonsai Society link preview",
     url: "https://redlandsbonsai.matteoc.dev",
     description:
@@ -83,8 +82,7 @@ export const projects: Project[] = [
     imageAlt:
       "Juicy Golden redesigned homepage with salon photography, gold branding and a clear booking link",
     previewVideo: "/projects/juicy-golden.mp4",
-    shareImage:
-      "https://vetematts.github.io/JuicyGolden/assets/share-preview.jpg",
+    shareImage: "/projects/juicy-golden-share.jpg",
     shareImageAlt:
       "Juicy Golden gold wordmark and brand symbols over the salon frontage",
     url: "https://vetematts.github.io/JuicyGolden/",

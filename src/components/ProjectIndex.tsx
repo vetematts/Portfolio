@@ -482,9 +482,6 @@ export function ProjectIndex() {
                         tabIndex={tabIndex}
                       >
                         Visit site
-                        <span className="link-arrow" aria-hidden="true">
-                          ↗
-                        </span>
                         <span className="sr-only"> (opens in a new tab)</span>
                       </a>
                     )}
@@ -497,9 +494,6 @@ export function ProjectIndex() {
                         tabIndex={tabIndex}
                       >
                         Source code
-                        <span className="link-arrow" aria-hidden="true">
-                          ↗
-                        </span>
                         <span className="sr-only"> (opens in a new tab)</span>
                       </a>
                     )}

@@ -647,15 +647,8 @@ p {
   white-space: nowrap;
   transition: color 0.2s;
 }
-.link-arrow {
-  color: var(--accent);
-  transition: transform 0.2s;
-}
 .project-links a:hover {
   color: var(--accent);
-}
-.project-links a:hover .link-arrow {
-  transform: translate(2px, -2px);
 }
 .project-links a.is-secondary {
   font-weight: 400;
